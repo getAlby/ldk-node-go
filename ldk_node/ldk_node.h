@@ -1386,6 +1386,11 @@ void uniffi_ldk_node_fn_free_onchainpayment(void* ptr, RustCallStatus *out_statu
 RustBuffer uniffi_ldk_node_fn_method_onchainpayment_new_address(void* ptr, RustCallStatus *out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LDK_NODE_FN_METHOD_ONCHAINPAYMENT_NEXT_UNUSED_ADDRESS
+#define UNIFFI_FFIDEF_UNIFFI_LDK_NODE_FN_METHOD_ONCHAINPAYMENT_NEXT_UNUSED_ADDRESS
+RustBuffer uniffi_ldk_node_fn_method_onchainpayment_next_unused_address(void* ptr, RustCallStatus *out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_LDK_NODE_FN_METHOD_ONCHAINPAYMENT_SEND_ALL_TO_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_LDK_NODE_FN_METHOD_ONCHAINPAYMENT_SEND_ALL_TO_ADDRESS
 RustBuffer uniffi_ldk_node_fn_method_onchainpayment_send_all_to_address(void* ptr, RustBuffer address, int8_t retain_reserve, RustBuffer fee_rate, RustCallStatus *out_status
@@ -2777,6 +2782,12 @@ uint16_t uniffi_ldk_node_checksum_method_offer_supports_chain(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_LDK_NODE_CHECKSUM_METHOD_ONCHAINPAYMENT_NEW_ADDRESS
 #define UNIFFI_FFIDEF_UNIFFI_LDK_NODE_CHECKSUM_METHOD_ONCHAINPAYMENT_NEW_ADDRESS
 uint16_t uniffi_ldk_node_checksum_method_onchainpayment_new_address(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_LDK_NODE_CHECKSUM_METHOD_ONCHAINPAYMENT_NEXT_UNUSED_ADDRESS
+#define UNIFFI_FFIDEF_UNIFFI_LDK_NODE_CHECKSUM_METHOD_ONCHAINPAYMENT_NEXT_UNUSED_ADDRESS
+uint16_t uniffi_ldk_node_checksum_method_onchainpayment_next_unused_address(void
     
 );
 #endif

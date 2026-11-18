@@ -1773,6 +1773,15 @@ func uniffiCheckChecksums() {
 	}
 	{
 		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
+			return C.uniffi_ldk_node_checksum_method_onchainpayment_next_unused_address()
+		})
+		if checksum != 22522 {
+			// If this happens try cleaning and rebuilding your project
+			panic("ldk_node: uniffi_ldk_node_checksum_method_onchainpayment_next_unused_address: UniFFI API checksum mismatch")
+		}
+	}
+	{
+		checksum := rustCall(func(_uniffiStatus *C.RustCallStatus) C.uint16_t {
 			return C.uniffi_ldk_node_checksum_method_onchainpayment_send_all_to_address()
 		})
 		if checksum != 37748 {
@@ -5120,6 +5129,7 @@ func (_ FfiDestroyerOffer) Destroy(value *Offer) {
 
 type OnchainPaymentInterface interface {
 	NewAddress() (Address, error)
+	NextUnusedAddress() (Address, error)
 	SendAllToAddress(address Address, retainReserve bool, feeRate **FeeRate) (Txid, error)
 	SendToAddress(address Address, amountSats uint64, feeRate **FeeRate) (Txid, error)
 }
@@ -5133,6 +5143,23 @@ func (_self *OnchainPayment) NewAddress() (Address, error) {
 	_uniffiRV, _uniffiErr := rustCallWithError[NodeError](FfiConverterNodeError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
 		return GoRustBuffer{
 			inner: C.uniffi_ldk_node_fn_method_onchainpayment_new_address(
+				_pointer, _uniffiStatus),
+		}
+	})
+	if _uniffiErr != nil {
+		var _uniffiDefaultValue Address
+		return _uniffiDefaultValue, _uniffiErr
+	} else {
+		return FfiConverterTypeAddressINSTANCE.Lift(_uniffiRV), nil
+	}
+}
+
+func (_self *OnchainPayment) NextUnusedAddress() (Address, error) {
+	_pointer := _self.ffiObject.incrementPointer("*OnchainPayment")
+	defer _self.ffiObject.decrementPointer()
+	_uniffiRV, _uniffiErr := rustCallWithError[NodeError](FfiConverterNodeError{}, func(_uniffiStatus *C.RustCallStatus) RustBufferI {
+		return GoRustBuffer{
+			inner: C.uniffi_ldk_node_fn_method_onchainpayment_next_unused_address(
 				_pointer, _uniffiStatus),
 		}
 	})
